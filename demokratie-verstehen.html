@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demokratie verstehen</title>
+<meta name="claude:search" content="Selbstlernkurs für eine 10. Klasse zur parlamentarischen Demokratie in Deutschland: Lernkarten in einfacher Sprache zu Aufbau der Demokratie, Parteien, Parteiprogrammen und Wahlen sowie vier Szenarien zu wachsendem Einfluss der AfD in Ländern und Bund. Schülerinnen und Schüler melden sich mit Zugang und Passwort an, lesen Karten und lösen kurze Quizze mit Sternen und sofortigem Feedback, ähnlich einer Lern-App. Am Ende erzeugt die Seite einen Ergebnis-Code für die Lehrkraft.">
+<style>
+/* VOICE: freundlich, ermutigend, klar wie eine gute Lern-App für 15-Jährige
+   IDEA: der Plenarsaal als Spielbrett, jede Lektion ein Schritt zum vollen Saal
+   PICTURE: der Bundestag als Halbrund aus 630 Sitzen in Parteifarben
+   COLOUR and TYPE: Ultramarin als Feld, Weiß, Sternengelb als Belohnung; Nunito rund und kräftig
+   LAYOUT: eine ruhige Spalte, große Tippflächen, Feedback-Leiste unten wie in Lern-Apps */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5ff,#0e1124);--card:light-dark(#fff,#181c36);--ink:light-dark(#141832,#eef0ff);--mute:light-dark(#5a6085,#a3a8cc);--line:light-dark(#dfe3f5,#2a3058);--blue:light-dark(#2b44d4,#5b74ff);--band:light-dark(#2b44d4,#1b278a);--soft:light-dark(#e6eaff,#232a5a);--star:#ffc21a;--ok:light-dark(#1f9d57,#3ccf7d);--okbg:light-dark(#dcf6e7,#123a26);--no:light-dark(#d93b41,#ff6b70);--nobg:light-dark(#fde3e4,#43181b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.top{background:var(--band);color:#fff;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-weight:900;font-size:19px;flex:1}
+.top button{color:#fff;border:2px solid #ffffff66;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,14px) 120px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:8px 0 12px;font-weight:900;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 10px;font-weight:900}
+p{margin:0 0 12px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 2px 0 var(--line),0 10px 30px #1a225510}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:16px;background:var(--blue);color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 0 #0003}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0003}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wide{width:100%}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,textarea{width:100%;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+.err{color:var(--no);font-weight:800;min-height:1.5em;margin-top:8px}
+.small{font-size:14px;color:var(--mute)}
+.tip{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:700}
+.hero{background:var(--band);color:#fff;margin:0 0 18px;border-radius:24px;padding:22px max(4vw,14px) 18px}
+.hero h1{color:#fff}
+.hemi svg{width:100%;height:auto;display:block;max-height:300px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tile{display:block;text-align:left;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 var(--line);border:2px solid transparent;width:100%}
+.tile:hover{border-color:var(--blue)}
+.tile .k{font-size:13px;font-weight:800;color:var(--blue);text-transform:none}
+.tile .t{font-size:19px;font-weight:900;line-height:1.2;margin:2px 0 4px}
+.tile .s{color:var(--mute);font-size:15px}
+.stars{color:var(--star);font-size:22px;letter-spacing:2px;white-space:nowrap}
+.stars .off{color:var(--line)}
+.bar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.lesson ul,.lesson ol{padding-left:22px;margin:0 0 12px}.lesson li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:900}
+table.seats td:nth-child(n+2),table.seats th:nth-child(n+2){text-align:right;white-space:nowrap}
+.persp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:8px 0 12px}
+.persp>div{background:var(--soft);border-radius:14px;padding:12px 14px}.persp p{margin:4px 0 0;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.q{font-size:21px;font-weight:900;line-height:1.3;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:56px;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.opt.sel{border-color:var(--blue);background:var(--soft)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--no);background:var(--nobg)}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{text-align:center;font-size:20px}
+.blank{display:inline-block;min-width:7em;border-bottom:3px solid var(--blue);text-align:center;padding:0 6px;color:var(--blue)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:10px;align-content:start}
+.opt.p0{border-color:#2b44d4}.opt.p1{border-color:#d9822b}.opt.p2{border-color:#1f9d57}.opt.p3{border-color:#a23bd1}
+.opt .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-right:8px}
+.slots{display:grid;gap:8px;margin-bottom:14px;counter-reset:s}
+.slot{min-height:52px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-weight:800;text-align:left}
+.slot.f{border-style:solid;border-color:var(--blue);background:var(--soft)}
+.fb{position:fixed;left:0;right:0;bottom:0;padding:16px max(4vw,14px) calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:5}
+.fb.show{transform:none}
+.fb .in{max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fb .in div{flex:1 1 260px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.fb b{font-size:20px;display:block}.fb p{color:var(--ink);margin:2px 0 0;font-size:16px}
+.fb.ok .btn{background:var(--ok)}.fb.no .btn{background:var(--no)}
+.big{text-align:center}.big .stars{font-size:54px}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.codebox{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all;background:var(--soft);border-radius:12px;padding:12px;user-select:all}
+.src a{color:var(--blue);font-weight:700}
+.words{border:2px dashed var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 6px;font-size:15px}.words b{color:var(--blue)}.words p{margin:4px 0}
+.goal{background:var(--okbg);border-radius:14px;padding:10px 14px;font-weight:700;margin-bottom:14px}
+@media(max-width:600px){table{font-size:13px}.match{grid-template-columns:1fr}.q{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="top"><b>Demokratie verstehen</b><span id="who"></span></div>
+<main id="app"><div class="card"><h2>Lade den Kurs …</h2><p>Einen Moment bitte.</p></div></main>
+<div class="fb" id="fb" role="status" aria-live="polite"><div class="in"><div><b id="fbT"></b><p id="fbE"></p></div><button class="btn" id="fbB">Weiter</button></div></div>
+<script>
+{
+const TOPICS=[
+{id:"demokratie",type:"lernthema",title:"Aufbau der Demokratie",short:"Wer bei uns entscheidet",
+goal:"Ich kann erklären: Das Volk wählt das Parlament, das Parlament wählt die Regierung. Ich kenne Bundestag und Landtag NRW.",
+cards:[
+{h:"Das Volk wählt das Parlament",b:`<p>In Deutschland bestimmt das Volk. So steht es im <b>Grundgesetz</b>.</p><p>Das Volk wählt ein <b>Parlament</b>. Das Parlament für ganz Deutschland heißt <b>Bundestag</b>.</p><p>Der Bundestag wählt die Chefin oder den Chef der Regierung: den <b>Bundeskanzler</b>.</p><p class="tip">Merke: Volk wählt Bundestag. Bundestag wählt Kanzler.</p>`,w:[["Grundgesetz","Die Verfassung von Deutschland. Hier stehen die wichtigsten Regeln."],["Parlament","Gewählte Abgeordnete. Sie machen die Gesetze."]]},
+{h:"Macht wird aufgeteilt",b:`<p>Niemand soll zu viel Macht haben. Darum gibt es drei Teile:</p><ul><li><b>Gesetze machen</b>: das Parlament</li><li><b>Gesetze ausführen</b>: Regierung, Ämter, Polizei</li><li><b>Recht sprechen</b>: Gerichte</li></ul><p>Das heißt <b>Gewaltenteilung</b>. Die drei Teile kontrollieren sich gegenseitig.</p>`,w:[["Gewaltenteilung","Die Macht im Staat ist auf drei Teile verteilt."]]},
+{h:"Regierung und Opposition",b:`<p>Die Parteien mit der <b>Mehrheit</b> im Parlament bilden die <b>Regierung</b>.</p><p>Die anderen Parteien sind die <b>Opposition</b>. Sie passen auf die Regierung auf und machen eigene Vorschläge.</p>`,w:[["Mehrheit","Mehr als die Hälfte der Stimmen."],["Opposition","Die Parteien im Parlament, die nicht regieren."]]},
+{h:"Bund und Länder",b:`<p>Deutschland hat <b>16 Bundesländer</b>. Jedes Land hat ein eigenes Parlament, den <b>Landtag</b>, und eine eigene Regierung.</p><table class="seats"><tr><th></th><th>Bund</th><th>NRW</th></tr><tr><td>Parlament</td><td>Bundestag (Berlin)</td><td>Landtag (Düsseldorf)</td></tr><tr><td>Chef der Regierung</td><td>Bundeskanzler Friedrich Merz</td><td>Ministerpräsident Hendrik Wüst</td></tr><tr><td>Regierung aus</td><td>CDU/CSU und SPD</td><td>CDU und Grüne</td></tr></table><p class="tip">Ein Landesgesetz gilt <b>nur in diesem Land</b>. Was in Sachsen-Anhalt beschlossen wird, gilt nicht in NRW.</p>`,w:[["Landtag","Das Parlament eines Bundeslandes."],["Ministerpräsident","Der Chef der Regierung in einem Bundesland."]]},
+{h:"Wer entscheidet was?",b:`<ul><li><b>Das Land</b> entscheidet zum Beispiel über <b>Schulen</b>, <b>Polizei</b> und <b>Hochschulen</b>.</li><li><b>Der Bund</b> entscheidet zum Beispiel über die <b>Bundeswehr</b>, <b>Steuern</b> und das <b>Asylrecht</b>.</li></ul><p>Deine Schule ist also Sache des Landes NRW.</p>`},
+{h:"Das Grundgesetz ist gut geschützt",b:`<p>Das Grundgesetz kann man nur mit <b>zwei Dritteln</b> der Stimmen ändern.</p><p>Manche Regeln darf man <b>nie</b> ändern: zum Beispiel die <b>Würde des Menschen</b> und die <b>Demokratie</b>.</p><p>Der Grund: 1933 haben die Nationalsozialisten die Demokratie abgeschafft. Das soll nie wieder passieren.</p>`,w:[["zwei Drittel","Von drei Stimmen zwei, also etwa 67 Prozent."]]}
+],
+src:[["Grundgesetz","https://www.gesetze-im-internet.de/gg/"],["bpb: Politik einfach für alle","https://www.bpb.de/themen/politisches-system/politik-einfach-fuer-alle/"],["Landtag NRW","https://www.landtag.nrw.de/"]],
+quiz:[
+{t:"mc",q:"Wer wählt den Bundeskanzler?",o:["Das Volk direkt","Der Bundestag","Der Bundespräsident"],a:1,e:"Das Volk wählt den Bundestag. Der Bundestag wählt den Kanzler."},
+{t:"match",q:"Was macht wer? Ordne zu.",p:[["Gesetze machen","Parlament"],["Gesetze ausführen","Regierung"],["Recht sprechen","Gerichte"]],e:"Das ist die Gewaltenteilung."},
+{t:"tf",q:"Die Opposition sind die Parteien, die nicht regieren.",a:true,e:"Richtig. Die Opposition passt auf die Regierung auf."},
+{t:"gap",q:"Das Parlament von NRW heißt ___.",o:["Bundestag","Landtag","Bundesrat"],a:1,e:"Der Landtag NRW sitzt in Düsseldorf."},
+{t:"match",q:"Wer entscheidet darüber?",p:[["Schulen","Land"],["Bundeswehr","Bund"],["Polizei","Land"]],e:"Schulen und Polizei sind Sache der Länder."},
+{t:"tf",q:"Ein Gesetz aus Sachsen-Anhalt gilt auch in NRW.",a:false,e:"Falsch. Ein Landesgesetz gilt nur in seinem Land."}
+],
+think:{q:"Was findest du an der Demokratie am wichtigsten?",o:["Dass ich wählen darf","Dass Gerichte unabhängig sind","Dass ich meine Meinung sagen darf","Dass die Macht verteilt ist"]}},
+
+{id:"parteien",type:"lernthema",title:"Parteien",short:"Wer im Bundestag sitzt",
+goal:"Ich kenne die Parteien im Bundestag und weiß, was eine Koalition ist.",
+cards:[
+{h:"Wozu gibt es Parteien?",b:`<p>In einer <b>Partei</b> tun sich Menschen mit ähnlichen Ideen zusammen.</p><ul><li>Sie schreiben auf, was sie wollen.</li><li>Sie stellen Leute für Wahlen auf.</li><li>Sie regieren oder sind in der Opposition.</li></ul>`,w:[["Partei","Eine Gruppe von Menschen mit ähnlichen politischen Zielen."]]},
+{h:"Der Bundestag seit 2025",b:`<p>Der Bundestag hat <b>630 Sitze</b>. Bei der Wahl 2025 kam heraus:</p><table class="seats"><tr><th>Partei</th><th>Sitze</th></tr><tr><td>CDU/CSU</td><td>208</td></tr><tr><td>AfD</td><td>152</td></tr><tr><td>SPD</td><td>120</td></tr><tr><td>Grüne</td><td>85</td></tr><tr><td>Die Linke</td><td>64</td></tr><tr><td>SSW</td><td>1</td></tr></table>`},
+{h:"Wer regiert?",b:`<p>Für eine Mehrheit braucht man <b>316</b> von 630 Sitzen. Keine Partei hat so viele allein.</p><p>Darum regieren <b>CDU/CSU und SPD</b> zusammen. Das heißt <b>Koalition</b>.</p><p class="tip">208 + 120 = 328 Sitze. Das ist mehr als 316. Also reicht es.</p>`,w:[["Koalition","Zwei oder mehr Parteien regieren zusammen."]]},
+{h:"Wofür stehen die Parteien?",b:`<p>Ganz grob:</p><ul><li><b>CDU/CSU</b>: Bewährtes erhalten, Wirtschaft stärken</li><li><b>SPD</b>: soziale Gerechtigkeit, Arbeitnehmer</li><li><b>Grüne</b>: Klima und Umwelt</li><li><b>Die Linke</b>: Reichtum gerechter verteilen</li><li><b>AfD</b>: Nation betonen, viel weniger Zuwanderung, gegen „die da oben“</li></ul><p class="tip">Das ist sehr vereinfacht. Im nächsten Kapitel vergleichst du die Programme.</p>`}
+],
+src:[["Bundeswahlleiterin: Ergebnis 2025","https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html"],["bpb: Parteien in Deutschland","https://www.bpb.de/themen/parteien/"]],
+quiz:[
+{t:"mc",q:"Was ist eine Partei?",o:["Ein Gericht","Eine Gruppe mit ähnlichen politischen Zielen","Ein Teil der Polizei"],a:1,e:"In einer Partei tun sich Menschen mit ähnlichen Ideen zusammen."},
+{t:"gap",q:"Der Bundestag hat ___ Sitze.",o:["300","630","1000"],a:1,e:"Der Bundestag hat genau 630 Sitze."},
+{t:"mc",q:"Welche Parteien regieren seit 2025 im Bund?",o:["CDU/CSU und SPD","SPD und Grüne","CDU/CSU und AfD"],a:0,e:"CDU/CSU und SPD bilden eine Koalition."},
+{t:"tf",q:"Die AfD ist seit 2025 die größte Partei in der Opposition.",a:true,e:"Richtig. Sie hat 152 Sitze."},
+{t:"mc",q:"Wie viele Sitze braucht man im Bundestag für eine Mehrheit?",o:["200","316","630"],a:1,e:"Mehr als die Hälfte von 630, also 316."},
+{t:"match",q:"Ordne zu.",p:[["Koalition","Parteien regieren zusammen"],["Opposition","Parteien, die nicht regieren"],["Mehrheit","Mehr als die Hälfte"]],e:"Diese Wörter brauchst du in allen Kapiteln."}
+],
+think:{q:"Was ist für dich am wichtigsten, wenn du eine Partei wählst?",o:["Was sie für junge Leute tut","Was sie für Umwelt und Klima tut","Was sie für Sicherheit tut","Was sie für Geld und Arbeit tut"]}},
+
+{id:"wahlprogramme",type:"lernthema",title:"Parteiprogramme vergleichen",short:"Was die Parteien wollen",
+goal:"Ich kann zu einem Thema die Forderungen von mindestens zwei Parteien vergleichen.",
+cards:[
+{h:"Was ist ein Wahlprogramm?",b:`<p>Vor einer Wahl schreibt jede Partei auf, was sie machen will. Das ist das <b>Wahlprogramm</b>.</p><p>Frag beim Lesen:</p><ul><li><b>Was</b> soll sich ändern?</li><li><b>Wer</b> bezahlt das?</li><li><b>Wer</b> muss zustimmen?</li></ul><p>Hilfe gibt der <b>Wahl-O-Mat</b>.</p>`,w:[["Wahl-O-Mat","Ein Online-Test. Er vergleicht deine Meinung mit den Parteien."]]},
+{h:"Thema Zuwanderung",b:`<p>Was die Parteien 2025 wollten (kurz):</p><table class="cmp"><tr><td><b>CDU/CSU</b></td><td>An der Grenze zurückweisen, mehr abschieben</td></tr><tr><td><b>AfD</b></td><td>Grenzen schließen, sehr viel mehr abschieben</td></tr><tr><td><b>SPD</b></td><td>Zuwanderung steuern, Fachkräfte holen</td></tr><tr><td><b>Grüne</b></td><td>Asylrecht schützen, Verfahren ordnen</td></tr><tr><td><b>Linke</b></td><td>Asylrecht verteidigen</td></tr></table>`,w:[["abschieben","Menschen ohne Aufenthaltsrecht müssen das Land verlassen."],["Asyl","Schutz für Menschen, die verfolgt werden."]]},
+{h:"Thema Klima und Energie",b:`<table class="cmp"><tr><td><b>CDU/CSU</b></td><td>Klimaschutz ja, aber Heizungsgesetz abschaffen</td></tr><tr><td><b>AfD</b></td><td>CO₂-Preis abschaffen, wieder Atomkraft</td></tr><tr><td><b>SPD</b></td><td>Klimaschutz, Strom billiger machen</td></tr><tr><td><b>Grüne</b></td><td>Mehr Wind- und Solarstrom, Klimageld für alle</td></tr><tr><td><b>Linke</b></td><td>Klimaschutz, Bus und Bahn billiger</td></tr></table>`},
+{h:"Thema Geld und Arbeit",b:`<table class="cmp"><tr><td><b>CDU/CSU</b></td><td>Steuern für Firmen senken, Bürgergeld ersetzen</td></tr><tr><td><b>AfD</b></td><td>Steuern senken, Rundfunkbeitrag abschaffen</td></tr><tr><td><b>SPD</b></td><td>Mindestlohn 15 Euro</td></tr><tr><td><b>Grüne</b></td><td>Mindestlohn 15 Euro, mehr investieren</td></tr><tr><td><b>Linke</b></td><td>Reiche stärker besteuern, Mieten deckeln</td></tr></table>`,w:[["Mindestlohn","So viel Geld muss man pro Stunde mindestens bekommen."]]},
+{h:"Thema Europa",b:`<table class="cmp"><tr><td><b>CDU/CSU, SPD, Grüne</b></td><td>Die EU stärken</td></tr><tr><td><b>AfD</b></td><td>Die EU stark umbauen. Wenn das nicht klappt: Deutschland soll aus der EU austreten.</td></tr><tr><td><b>Linke</b></td><td>Die EU sozialer machen</td></tr></table><p class="small">Alle Tabellen stark verkürzt nach den Wahlprogrammen 2025.</p>`,w:[["EU","Europäische Union: 27 Länder arbeiten eng zusammen."]]},
+{h:"Versprechen ist nicht Gesetz",b:`<p>Meist regieren mehrere Parteien zusammen. Dann muss jede <b>Kompromisse</b> machen.</p><p><b>Beispiel:</b> Die SPD wollte 15 Euro Mindestlohn. Heraus kamen <b>13,90 Euro</b> ab 2026 und <b>14,60 Euro</b> ab 2027.</p><p class="tip">Ein Programm zeigt, was eine Partei will. Was davon Gesetz wird, hängt von der Mehrheit ab.</p>`,w:[["Kompromiss","Jeder gibt ein Stück nach, damit man sich einigt."]]}
+],
+src:[["Wahl-O-Mat","https://www.wahl-o-mat.de/"],["bpb: Wer steht zur Wahl? (2025)","https://www.bpb.de/themen/wahlen-in-deutschland/wer-steht-zur-wahl/bundestagswahl-2025/"]],
+quiz:[
+{t:"mc",q:"Was steht in einem Wahlprogramm?",o:["Was eine Partei machen will","Die Ergebnisse der Wahl","Die Namen aller Wähler"],a:0,e:"Im Wahlprogramm steht, was eine Partei erreichen will."},
+{t:"match",q:"Welche Forderung gehört zu welcher Partei?",p:[["AfD","CO₂-Preis abschaffen"],["Grüne","Klimageld für alle"],["Linke","Reiche stärker besteuern"]],e:"So stand es verkürzt in den Programmen 2025."},
+{t:"mc",q:"Welche Partei wollte Deutschland notfalls aus der EU führen?",o:["SPD","AfD","Grüne"],a:1,e:"Die AfD, wenn ein Umbau der EU nicht klappt."},
+{t:"tf",q:"SPD und Grüne wollten beide einen Mindestlohn von 15 Euro.",a:true,e:"Richtig. Hier sind sich zwei Parteien einig."},
+{t:"tf",q:"Was im Wahlprogramm steht, wird nach der Wahl automatisch Gesetz.",a:false,e:"Falsch. Parteien brauchen eine Mehrheit und machen Kompromisse."},
+{t:"gap",q:"Wenn jeder ein Stück nachgibt, nennt man das einen ___.",o:["Kompromiss","Wahlkreis","Streik"],a:0,e:"Koalitionen brauchen Kompromisse."}
+],
+think:{q:"Welches Thema sollte die Politik zuerst angehen?",o:["Klima und Umwelt","Zuwanderung","Preise und Mieten","Schule und Ausbildung"]}},
+
+{id:"wahlrecht",type:"lernthema",title:"Wahlen",short:"Wie Wählen funktioniert",
+goal:"Ich kenne die Wahlregeln, die Zweitstimme und die 5-Prozent-Hürde. Ich weiß, ab wann ich in NRW wählen darf.",
+cards:[
+{h:"Fünf Regeln für jede Wahl",b:`<ul><li><b>allgemein</b>: Alle Deutschen, die alt genug sind, dürfen wählen.</li><li><b>unmittelbar</b>: Du wählst direkt.</li><li><b>frei</b>: Niemand darf dich zwingen.</li><li><b>gleich</b>: Jede Stimme zählt gleich viel.</li><li><b>geheim</b>: Niemand sieht, was du wählst.</li></ul>`},
+{h:"Ab wann darfst du wählen?",b:`<table class="seats"><tr><th>Wahl</th><th>ab</th></tr><tr><td>Stadtrat und Bürgermeister in NRW</td><td>16</td></tr><tr><td>Landtag NRW (ab 2027)</td><td>16</td></tr><tr><td>Europaparlament</td><td>16</td></tr><tr><td>Bundestag</td><td>18</td></tr></table><p class="tip">Die nächste Landtagswahl in NRW ist am 25. April 2027. Viele von euch dürfen dann schon mitwählen.</p>`},
+{h:"Zwei Stimmen",b:`<p>Bei der Bundestagswahl hast du zwei Stimmen.</p><ul><li><b>Erststimme</b>: für eine <b>Person</b> aus deiner Gegend</li><li><b>Zweitstimme</b>: für eine <b>Partei</b></li></ul><p class="tip">Die Zweitstimme ist wichtiger. Sie bestimmt, wie viele Sitze eine Partei bekommt.</p>`},
+{h:"Die 5-Prozent-Hürde",b:`<p>Eine Partei braucht mindestens <b>5 Prozent</b> der Zweitstimmen. Sonst bekommt sie keine Sitze.</p><p><b>Beispiel 2025:</b> Die FDP (4,3 %) und das BSW (4,98 %) sind knapp gescheitert.</p>`},
+{h:"Aus Stimmen werden Sitze",b:`<p>Je mehr Stimmen eine Partei hat, desto mehr Sitze bekommt sie.</p><p><b>Beispiel:</b> Die CDU/CSU hatte 2025 etwa 29 Prozent der Stimmen. Sie bekam 208 von 630 Sitzen, also etwa ein Drittel. Sie hat mehr Prozent der Sitze als der Stimmen, weil Parteien unter 5 Prozent keine Sitze bekommen.</p>`}
+],
+src:[["bpb: Wahlen in Deutschland","https://www.bpb.de/themen/wahlen-in-deutschland/"],["NRW senkt Wahlalter auf 16 (17.12.2025)","https://www.evangelisch.de/inhalte/250748/17-12-2025/landtagswahlen-nrw-senkt-wahlalter-auf-16-jahre"]],
+quiz:[
+{t:"match",q:"Was bedeutet die Regel?",p:[["geheim","Niemand sieht, was du wählst"],["gleich","Jede Stimme zählt gleich"],["frei","Niemand darf dich zwingen"]],e:"Dazu kommen noch „allgemein“ und „unmittelbar“."},
+{t:"mc",q:"Welche Stimme bestimmt, wie viele Sitze eine Partei bekommt?",o:["Die Erststimme","Die Zweitstimme","Beide gleich"],a:1,e:"Die Zweitstimme ist die wichtigere."},
+{t:"gap",q:"Eine Partei braucht mindestens ___ der Zweitstimmen.",o:["1 Prozent","5 Prozent","50 Prozent"],a:1,e:"Das ist die 5-Prozent-Hürde."},
+{t:"tf",q:"Ab 2027 dürfen in NRW auch 16-Jährige den Landtag wählen.",a:true,e:"Richtig. Das hat der Landtag NRW im Dezember 2025 beschlossen."},
+{t:"mc",q:"Ab welchem Alter darf man den Bundestag wählen?",o:["16","18","21"],a:1,e:"Für die Bundestagswahl gilt 18."},
+{t:"tf",q:"Eine Partei mit 4 Prozent bekommt Sitze im Bundestag.",a:false,e:"Falsch. Sie liegt unter der 5-Prozent-Hürde."}
+],
+think:{q:"Wirst du wählen gehen, sobald du darfst?",o:["Ja, bestimmt","Wahrscheinlich","Weiß ich noch nicht","Eher nicht"]}},
+
+{id:"szenario-1",type:"szenario",title:"Szenario 1: Was die AfD in Sachsen-Anhalt plant",short:"Ankündigungen und Wirklichkeit",
+goal:"Ich kenne einige Pläne der AfD in Sachsen-Anhalt und weiß, dass die Regierung dafür eine Mehrheit im Landtag braucht.",
+cards:[
+{h:"Bevor es losgeht",b:`<p>Viele machen sich Sorgen, was in Sachsen-Anhalt passiert und ob das auch bei uns kommen kann. Diese Fragen schauen wir uns in Ruhe an.</p><p>Du lernst <b>Fakten</b> und <b>verschiedene Meinungen</b> kennen. Deine eigene Meinung bildest du dir selbst. Niemand darf dir eine Meinung vorschreiben, auch nicht die Schule.</p><p class="small">Diese Regel für den Politikunterricht heißt <b>Beutelsbacher Konsens</b>.</p>`},
+{h:"Was ist passiert?",b:`<p>Im September 2026 hat Sachsen-Anhalt einen neuen <b>Landtag</b> gewählt. Die AfD bekam <b>43,8 Prozent</b>, das sind <b>39 von 83 Sitzen</b>.</p><p>Am <b>8. Dezember 2026</b> wählte der Landtag <b>Ulrich Siegmund</b> (AfD) zum <b>Ministerpräsidenten</b>. Er bekam 44 Stimmen, also auch Stimmen von anderen Parteien. Die Wahl war geheim.</p><p class="small">Stand: 11. Dezember 2026.</p>`},
+{h:"Was die AfD dort angekündigt hat",b:`<p>Siegmund hat für seine ersten 100 Tage angekündigt (Auswahl):</p><ul><li><b>Fernsehen und Radio</b>: Verträge mit ARD, ZDF und MDR kündigen, Rundfunkbeitrag abschaffen</li><li><b>Schule</b>: Lehrpläne in Geschichte ändern, Regenbogenflaggen an Schulen verbieten, Sonderklassen für Kinder von Asylbewerbern</li><li><b>Kultur</b>: Förderung an „Patriotismus“ binden</li><li><b>Verwaltung</b>: ein Ministerium abschaffen, weniger Personal</li><li><b>Polizei</b>: mehr Polizisten</li><li><b>Asyl</b>: mehr Abschiebungen</li></ul>`,w:[["Rundfunkbeitrag","Das Geld, das jeder Haushalt für ARD, ZDF und Deutschlandradio zahlt."]]},
+{h:"Wer darf was entscheiden?",b:`<p>Nicht alles kann die neue Regierung allein umsetzen:</p><table class="cmp"><tr><td><b>Kann die Regierung selbst regeln</b> (per Anweisung an Ämter und Schulen)</td><td>Regenbogenflaggen an Schulen, Lehrpläne, Kulturförderung, mehr Polizei</td></tr><tr><td><b>Braucht eine Mehrheit im Landtag</b> (42 von 83)</td><td>neue Gesetze, den Haushalt, Sonderklassen, Untersuchungsausschüsse</td></tr><tr><td><b>Darf das Land gar nicht</b> (Bund oder EU)</td><td>Asylrecht abschaffen, Grenzkontrollen, die meisten Abschiebungen</td></tr></table><p class="small">Ob die Kündigung der Rundfunkverträge so klappt, ist unklar. Wahrscheinlich entscheiden Gerichte mit.</p>`},
+{h:"Verschiedene Meinungen",b:`<div class="persp"><div><b>Die AfD sagt</b><p>Wir haben die Wahl klar gewonnen. Wir setzen um, was die Wähler wollen.</p></div><div><b>Kritiker sagen</b><p>Diese Pläne schwächen Minderheiten, freie Medien und den Schutz der Demokratie. Der Verfassungsschutz in Sachsen-Anhalt stuft die AfD dort als rechtsextrem ein.</p></div></div><p class="tip">Überlege: Welche Pläne findest du gut, welche nicht? Warum?</p>`},
+{h:"Die Grenzen der Macht",b:`<p>Für ein <b>neues Gesetz</b> und für den <b>Haushalt</b> braucht die Regierung <b>42 von 83 Stimmen</b>. Die AfD hat <b>39</b>. Ihr fehlen also jedes Mal <b>mindestens 3 Stimmen</b> aus anderen Parteien.</p><p>Außerdem gilt:</p><ul><li><b>Gerichte</b> prüfen, ob die Regierung sich an Verfassung und Gesetze hält.</li><li>Der <b>Landtag</b> und die <b>Presse</b> kontrollieren die Regierung.</li><li>Alles gilt <b>nur in Sachsen-Anhalt</b>.</li></ul>`,w:[["Haushalt","Der Plan, wofür das Land sein Geld ausgibt."]]}
+],
+src:[["ZDF: Was die AfD in Sachsen-Anhalt plant (8.12.2026)","https://www.zdfheute.de/politik/deutschland/afd-sachsen-anhalt-plaene-100.html"],["AfD Sachsen-Anhalt: Kurzprogramm 2026","https://afd-lsa.de/wp-content/uploads/2026/08/LSA26_KURZPROGRAMM_A6_Final.pdf"],["beck-aktuell: Wahl von Ulrich Siegmund","https://www.beck-aktuell.de/heute-im-recht/rechtsgeschehen/ulrich-siegmund-afd-wahl-ministerpraesident-2026-12-08"],["bpb: Landtagswahl Sachsen-Anhalt 2026","https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/581294/sachsen-anhalt-hat-einen-neuen-landtag-gewaehlt/"]],
+quiz:[
+{t:"mc",q:"Wer hat Ulrich Siegmund zum Ministerpräsidenten gewählt?",o:["Das Volk direkt","Der Landtag","Der Bundeskanzler"],a:1,e:"Der Landtag wählt den Ministerpräsidenten."},
+{t:"gap",q:"Die AfD hat im Landtag von Sachsen-Anhalt ___ von 83 Sitzen.",o:["39","42","60"],a:0,e:"39 Sitze. Für eine Mehrheit braucht man 42."},
+{t:"tf",q:"Die AfD kann in Sachsen-Anhalt Gesetze ganz allein beschließen.",a:false,e:"Falsch. Ihr fehlen mindestens 3 Stimmen."},
+{t:"match",q:"Wer entscheidet? Ordne zu.",p:[["Regenbogenflaggen an Schulen","Landesregierung allein"],["Neues Landesgesetz","Mehrheit im Landtag"],["Asylrecht","Bund und EU"]],e:"Eine Landesregierung kann manches allein, vieles nur mit Mehrheit, manches gar nicht."},
+{t:"mc",q:"Was hat Siegmund für Fernsehen und Radio angekündigt?",o:["Mehr Geld für ARD und ZDF","Verträge kündigen und Rundfunkbeitrag abschaffen","Nichts"],a:1,e:"Ob das so klappt, ist unklar. Wahrscheinlich entscheiden Gerichte mit."},
+{t:"mc",q:"Wer prüft, ob sich die Regierung an die Verfassung hält?",o:["Die Gerichte","Die Regierung selbst","Niemand"],a:0,e:"Unabhängige Gerichte kontrollieren die Regierung."}
+],
+think:{q:"Wie geht es dir, wenn du an die Lage in Sachsen-Anhalt denkst?",o:["Ich mache mir Sorgen","Ich bin unsicher","Ich finde es gut","Es ist mir egal"]}},
+
+{id:"szenario-2",type:"szenario",title:"Szenario 2: Wie entsteht eine Mehrheit?",short:"Sitze zählen und Koalitionen bilden",
+goal:"Ich kann ausrechnen, ob Parteien zusammen eine Mehrheit haben, und erklären, warum dafür Kompromisse nötig sind.",
+cards:[
+{h:"Mehr als die Hälfte",b:`<p>Für ein Gesetz braucht man die <b>Mehrheit</b>: mehr als die Hälfte der Sitze.</p><table class="seats"><tr><th>Parlament</th><th>Sitze</th><th>Mehrheit ab</th></tr><tr><td>Bundestag</td><td>630</td><td>316</td></tr><tr><td>Landtag NRW</td><td>195</td><td>98</td></tr><tr><td>Landtag Sachsen-Anhalt</td><td>83</td><td>42</td></tr></table>`},
+{h:"Koalitionen rechnen",b:`<p>Hat eine Partei allein zu wenig Sitze, sucht sie Partner. Man zählt die Sitze zusammen.</p><p><b>Beispiel Bundestag:</b></p><ul><li>CDU/CSU 208 + SPD 120 = <b>328</b>. Das ist mehr als 316. <b>Reicht!</b></li><li>CDU/CSU 208 + Grüne 85 = <b>293</b>. Das ist weniger als 316. <b>Reicht nicht.</b></li></ul>`},
+{h:"Wer will mit wem?",b:`<p>Rechnen allein reicht nicht. Die Parteien müssen auch <b>zusammenarbeiten wollen</b>.</p><p><b>Beispiel:</b> CDU/CSU 208 + AfD 152 = 360 Sitze. Das wäre eine Mehrheit. Aber die CDU hat beschlossen: <b>keine Koalition mit der AfD</b>. Das nennt man oft „<b>Brandmauer</b>“.</p><div class="persp"><div><b>Die AfD sagt</b><p>Die Brandmauer missachtet Millionen Wähler.</p></div><div><b>Die CDU sagt</b><p>Die AfD ist in wichtigen Fragen gegen unsere Grundwerte. Darum arbeiten wir nicht mit ihr zusammen.</p></div></div>`,w:[["Brandmauer","Ein Begriff dafür, dass andere Parteien nicht mit der AfD zusammenarbeiten."]]},
+{h:"Ohne Kompromiss keine Mehrheit",b:`<p>Wenn Parteien zusammen regieren, schreiben sie einen <b>Koalitionsvertrag</b>. Darin steht, was sie gemeinsam machen wollen.</p><p>Jede Partei bekommt etwas, keine bekommt alles. Darum werden Programme <b>nie ganz</b> umgesetzt.</p>`,w:[["Koalitionsvertrag","Ein Plan, auf den sich die Regierungsparteien einigen."]]},
+{h:"Ein Gesetz ändern? Dafür reicht nicht jede Mehrheit",b:`<ul><li><b>Normales Gesetz</b>: mehr als die Hälfte</li><li><b>Grundgesetz ändern</b>: zwei Drittel im Bundestag <b>und</b> im Bundesrat</li><li><b>Menschenwürde und Demokratie abschaffen</b>: niemals erlaubt</li></ul>`}
+],
+src:[["Bundestag: Sitzverteilung","https://www.bundestag.de/parlament/plenum/sitzverteilung_21"],["Landtag NRW: Sitzverteilung","https://www.landtag.nrw.de/"]],
+quiz:[
+{t:"gap",q:"Im Bundestag braucht man für eine Mehrheit ___ Sitze.",o:["98","316","630"],a:1,e:"Mehr als die Hälfte von 630."},
+{t:"mc",q:"CDU/CSU (208) + SPD (120). Reicht das im Bundestag?",o:["Ja, 328 Sitze sind mehr als 316","Nein, es fehlen Sitze"],a:0,e:"208 + 120 = 328. Das ist eine Mehrheit."},
+{t:"mc",q:"SPD (120) + Grüne (85) + Linke (64). Reicht das im Bundestag?",o:["Ja","Nein, 269 Sitze sind zu wenig"],a:1,e:"120 + 85 + 64 = 269. Das ist weniger als 316."},
+{t:"tf",q:"Wenn Parteien genug Sitze haben, müssen sie eine Koalition bilden.",a:false,e:"Falsch. Sie müssen auch zusammenarbeiten wollen."},
+{t:"mc",q:"Was steht in einem Koalitionsvertrag?",o:["Was die Regierungsparteien gemeinsam machen wollen","Die Wahlergebnisse","Die Regeln für Schulen"],a:0,e:"Der Koalitionsvertrag ist der gemeinsame Plan."},
+{t:"match",q:"Was braucht man wofür?",p:[["Normales Gesetz","Mehr als die Hälfte"],["Grundgesetz ändern","Zwei Drittel"],["Menschenwürde abschaffen","Niemals erlaubt"]],e:"Das sind die drei Stufen."}
+],
+think:{q:"Sollten Parteien auch mit Parteien zusammenarbeiten, die sie stark ablehnen?",o:["Ja","Eher ja","Eher nein","Nein"]}},
+
+{id:"szenario-3",type:"szenario",title:"Szenario 3: Kann das auch in NRW passieren?",short:"Landtag NRW und die Wahl 2027",
+goal:"Ich weiß, dass Gesetze aus Sachsen-Anhalt nicht in NRW gelten und was in NRW für eine Mehrheit nötig wäre.",
+cards:[
+{h:"Sachsen-Anhalt ist nicht NRW",b:`<p>Jedes Land macht <b>eigene Gesetze</b>. Was die Regierung in Sachsen-Anhalt beschließt, gilt <b>nur dort</b>.</p><p>In NRW gelten weiter die Gesetze, die der <b>Landtag NRW</b> beschließt. Zum Beispiel für deine Schule.</p>`},
+{h:"Der Landtag NRW heute",b:`<p>Gewählt 2022, <b>195 Sitze</b>. Für eine Mehrheit braucht man <b>98</b>.</p><table class="seats"><tr><th>Partei</th><th>Sitze</th></tr><tr><td>CDU</td><td>76</td></tr><tr><td>SPD</td><td>56</td></tr><tr><td>Grüne</td><td>39</td></tr><tr><td>FDP</td><td>12</td></tr><tr><td>AfD</td><td>12</td></tr></table><p>CDU und Grüne regieren zusammen: 76 + 39 = 115 Sitze.</p><p class="small">Normal hat der Landtag 181 Sitze. 2022 kamen wegen der Wahlregeln Extra-Sitze dazu.</p>`},
+{h:"Und bei der Wahl 2027?",b:`<p>Eine Umfrage vom November 2026 (Infratest dimap) sah so aus:</p><table class="seats"><tr><th>Partei</th><th>Umfrage</th></tr><tr><td>CDU</td><td>30 %</td></tr><tr><td>AfD</td><td>18 %</td></tr><tr><td>Grüne</td><td>17 %</td></tr><tr><td>SPD</td><td>16 %</td></tr><tr><td>Linke</td><td>7 %</td></tr></table><p>Die AfD würde also stärker als 2022. Von einer eigenen Mehrheit (über 50 Prozent) wäre sie aber weit entfernt.</p><p class="small">Eine Umfrage ist keine Wahl. Bis 2027 kann sich viel ändern.</p>`,w:[["Umfrage","Man fragt einige Menschen, wen sie wählen würden. Das ist nur eine Momentaufnahme."]]},
+{h:"Was es in NRW bräuchte",b:`<p>Die nächste Landtagswahl ist am <b>25. April 2027</b>. Der neue Landtag hat mindestens 181 Sitze, für eine Mehrheit braucht man dann mindestens <b>91</b>.</p><p>Damit die AfD in NRW regiert, bräuchte sie diese Mehrheit, allein oder mit Partnern. Bisher lehnen alle anderen Parteien das ab.</p><p>Und auch dann gilt:</p><ul><li>Gesetze müssen zur <b>Landesverfassung</b> und zum <b>Grundgesetz</b> passen.</li><li>Der <b>Verfassungsgerichtshof NRW</b> in Münster kann Gesetze prüfen.</li></ul><p class="tip">Wer 2027 Landtag wählen darf, entscheidet mit. In NRW geht das dann schon ab 16.</p>`}
+],
+src:[["Infratest dimap: NRW-Trend November 2026","https://www.infratest-dimap.de/umfragen-analysen/bundeslaender/nordrhein-westfalen/laendertrend/2026/november/"],["Landtag NRW","https://www.landtag.nrw.de/"],["NRW senkt Wahlalter auf 16","https://www.evangelisch.de/inhalte/250748/17-12-2025/landtagswahlen-nrw-senkt-wahlalter-auf-16-jahre"]],
+quiz:[
+{t:"tf",q:"Ein Gesetz aus Sachsen-Anhalt gilt automatisch auch in NRW.",a:false,e:"Falsch. Jedes Land macht eigene Gesetze."},
+{t:"gap",q:"Im Landtag NRW braucht man für eine Mehrheit ___ Sitze.",o:["42","98","195"],a:1,e:"Mehr als die Hälfte von 195."},
+{t:"mc",q:"Welche Parteien regieren zurzeit in NRW?",o:["CDU und Grüne","SPD und AfD","CDU und SPD"],a:0,e:"CDU und Grüne regieren seit 2022."},
+{t:"mc",q:"CDU (76) + Grüne (39) im Landtag NRW. Reicht das?",o:["Ja, 115 sind mehr als 98","Nein, das ist zu wenig"],a:0,e:"76 + 39 = 115 Sitze."},
+{t:"tf",q:"Eine Umfrage ist das gleiche wie ein Wahlergebnis.",a:false,e:"Falsch. Eine Umfrage ist nur eine Momentaufnahme."},
+{t:"mc",q:"Ab welchem Alter darf man 2027 den Landtag NRW wählen?",o:["16","18","21"],a:0,e:"Ab 2027 schon ab 16 Jahren."}
+],
+think:{q:"Hast du jetzt weniger oder mehr Sorgen, dass so etwas in NRW passiert?",o:["Weniger Sorgen","Gleich viele","Mehr Sorgen","Ich hatte keine Sorgen"]}},
+
+{id:"szenario-4",type:"szenario",title:"Szenario 4: Kann das auch im Bund passieren?",short:"Bundestag, Bundesrat, Grundgesetz",
+goal:"Ich kann erklären, welche Mehrheiten im Bund nötig wären und welche Regeln das Grundgesetz schützen.",
+cards:[
+{h:"Die Lage im Bundestag",b:`<p>Die AfD hat <b>152 von 630</b> Sitzen. Für eine Mehrheit braucht man <b>316</b>.</p><p>Ihr fehlen also <b>164 Sitze</b>. Alle anderen Parteien im Bundestag lehnen eine Koalition mit der AfD ab.</p><p>Die nächste Bundestagswahl ist <b>2029</b>.</p>`},
+{h:"Bundestag allein reicht oft nicht",b:`<p>Bei vielen Gesetzen muss auch der <b>Bundesrat</b> zustimmen. Dort sitzen die <b>16 Landesregierungen</b>.</p><p>Die Regierung in Sachsen-Anhalt hat dort <b>4 von 69</b> Stimmen. NRW hat 6.</p><p class="tip">Ein Land allein kann im Bundesrat nichts durchsetzen.</p>`,w:[["Bundesrat","Hier sind die 16 Bundesländer vertreten. Er stimmt bei Gesetzen mit."]]},
+{h:"Was das Grundgesetz schützt",b:`<ul><li>Das <b>Grundgesetz ändern</b>: nur mit zwei Dritteln in Bundestag <b>und</b> Bundesrat.</li><li><b>Menschenwürde und Demokratie</b>: dürfen nie abgeschafft werden.</li><li><b>Bundesverfassungsgericht</b>: prüft alle Gesetze. Seine wichtigsten Regeln stehen seit 2024 im Grundgesetz. Eine einfache Mehrheit kann es nicht umbauen.</li><li><b>Wahlen</b>: alle vier Jahre.</li></ul>`},
+{h:"Streitfrage: AfD-Verbot?",b:`<p>Ob man ein <b>Verbot</b> der AfD beantragen soll, ist umstritten. Entscheiden dürfte das nur das <b>Bundesverfassungsgericht</b>.</p><p>Ein Gericht in Köln hat im Februar 2026 gesagt: Die AfD ist vorerst ein <b>Verdachtsfall</b>, nicht sicher rechtsextrem. Das Verfahren läuft noch.</p><div class="persp"><div><b>Dafür</b><p>Die Demokratie muss sich rechtzeitig schützen.</p></div><div><b>Dagegen</b><p>Man soll die AfD mit Argumenten und bei Wahlen schlagen.</p></div><div><b>Die AfD sagt</b><p>Wir sind demokratisch. Man will uns als Konkurrenz ausschalten.</p></div></div>`,w:[["Verdachtsfall","Es gibt Hinweise, aber noch keinen sicheren Beweis."]]}
+],
+src:[["Bundestag: Sitzverteilung","https://www.bundestag.de/parlament/plenum/sitzverteilung_21"],["Bundesrat: Stimmenverteilung","https://www.bundesrat.de/DE/bundesrat/verteilung/verteilung-node.html"],["ZDF: VG Köln zur AfD-Einstufung","https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html"]],
+quiz:[
+{t:"mc",q:"Wie viele Sitze fehlen der AfD im Bundestag für eine eigene Mehrheit?",o:["4","164","316"],a:1,e:"316 − 152 = 164 Sitze."},
+{t:"tf",q:"Bei vielen Gesetzen muss auch der Bundesrat zustimmen.",a:true,e:"Richtig. Dort sitzen die 16 Landesregierungen."},
+{t:"mc",q:"Wie viele Stimmen hat Sachsen-Anhalt im Bundesrat?",o:["4 von 69","35 von 69","69 von 69"],a:0,e:"Ein Land allein kann dort nichts durchsetzen."},
+{t:"gap",q:"Um das Grundgesetz zu ändern, braucht man ___ in Bundestag und Bundesrat.",o:["die Hälfte","zwei Drittel","eine Stimme"],a:1,e:"Zwei Drittel in beiden Häusern."},
+{t:"mc",q:"Wer dürfte über ein Verbot der AfD entscheiden?",o:["Der Bundestag","Das Bundesverfassungsgericht","Die Polizei"],a:1,e:"Nur das Bundesverfassungsgericht."},
+{t:"gap",q:"Die nächste Bundestagswahl ist ___.",o:["2027","2029","2035"],a:1,e:"Der Bundestag wird alle vier Jahre gewählt."}
+],
+think:{q:"Sollte ein Verbot der AfD beantragt werden?",o:["Ja","Eher ja","Eher nein","Nein","Ich weiß es noch nicht"]}}
+];
+
+const ACC={"h": {"schueler01": "7bfbbc35e0a400817b34cb309169f335f35d3f40275b406e47db77c6b02dcbd2", "schueler02": "4cb13574c03447b9a2e0e2dc6957d307fec22b7561b750da25393ab834e28250", "schueler03": "040a5e3b88ee3b59f32fec938386a4c04341e9ab49aaa245b509a7673a41676b", "schueler04": "613d1435418a6e25ef110502b0a86a9eec8cc90aaddec71871db443ac9b78a49", "schueler05": "3fc3838cbc67c9bc06d9e59c58a62d56fa516ed7e746547a837dbfe938124872", "schueler06": "63c5b693cce5d25723feaff0a058b54067dbd848a0c0d29fec420d89c7c0a1ed", "schueler07": "b78899aa6183ea734c83a6a8891d66f56fdfacf30e808a992ee1526ec57f2530", "schueler08": "08996aba2839282a175c16675581bab0e596e8ddb0e9707afd8129ec120bfa3a", "schueler09": "e1e8c03a9bdc4ed8cfeb7f4b7a1f7101e788b56481caa827cff8516fbcdb963d", "schueler10": "aa8b69c5d082fb8b4b796e19774ac4322c7026c1ddea9925cb4bd6875aeb7442", "schueler11": "6376efc04559560e5512b8c64f62a8298179fd1239840d490d8e3aa05eb18ef1", "schueler12": "f5f43220a602460757bd24c1f83afd6a4613dda51ebfcd1d762b28fc4f2aae54", "schueler13": "6decbcade3fe093515ddaa88bce0e3d046439eef563ac07d08b71b84c57adaa3", "schueler14": "741fcd9978c4931b61316f7984c00803114606bdfcfd123db7c9c341386e98ed", "schueler15": "4be1c90618c4adbd2d7a98cf40fe807116776510c49cabfed0ba9bac98d23c19", "schueler16": "35b9219a9bc33734f8ab766266753c1fe2cde3fafba49890da81fa4574461e0e", "schueler17": "114768abd6e2b2fd5e65ef73b3897d1e057d49e3ada3cbd5217f68fd5de06f0e", "schueler18": "fc7e119a92f1de165cd7629a6202c1c8dbee7228f6bc76942ccc1476733aaa8e", "schueler19": "7c18c751e4f0ad2f9108eb6127bc917139fcc33403aae4c2a8d14fd8075b5757", "schueler20": "d3b1d587c508db5b3d0012c869d0f04703b600f12c9372b95dd232eaffdb30a4", "schueler21": "55474133a234245acdcf3f6247c6505b9696d270eb044d5ed373a712355595af", "schueler22": "b3e40fc96c4ae35e560d841bd8d15bb669ec9461af94f18642ebd7b788262725", "schueler23": "b3679e81853082959fde781646da24a427cc545f08a9da56b23452fd710a2cfe", "schueler24": "d0b6fd5f2f6e30216f795eef2800ad3231e84bfe7a4b1b550c22ad470b9fd4b1", "schueler25": "c9c945adac34accc980ad659da55ec3d479c9b99e6a7c540cf16ecbccba8215f", "schueler26": "e7b5091e2781488e3984469c72d7f4d8acc57078ac13780323e337ae3e68e8a5", "schueler27": "d6d866255beb0ad4e29a5a99e73dbda68c8578a6839560746cde6da4386837a4", "schueler28": "8b115b9a0835129a116e75113fb1f01435b68a18501062a6c41a441d5e25c2e6", "schueler29": "7a0aeb1fdfb37ed1594941920fb03bf0c30c9e4f29a2dfb18b3571e98349f5c3", "schueler30": "7e00bd78c1ca6f86fc08999827baefcad8dd0edfc07d4e8c2c6c4f8c993eb226", "schueler31": "4d9652719c343e303e5fb7d07d02971759f55bd2099f34296e403df153a2b988", "schueler32": "24754c14913f80f4a6bd7c4403c044ec85cd11cd8d308a4ee6a50b85bcd933ef", "schueler33": "a1fd0365b17f4dc5337bd18bf199053ef7faf329c6bdf03c8c1c18a5ade11c3f", "schueler34": "a62ea3497780ae1ee952c3e9b8e26f28dde1aab0c008ffde22b0a2176841dae0", "schueler35": "362f719511f7031b3cfeb28badb50d484a2dfe2f7e8d0b523e62d4784ec28e9e", "schueler36": "552270150e8c2e8ba8f5d20be169fffa9bfbd3379dbb5422b4da0769725a0fa5", "schueler37": "86ddce388972d6bca012b48900aeeca2d0f19ac41881c1ab3838c69be6cb5917", "schueler38": "cf8333db342984f6ffcd888c47db89250c89691718ab9f42962ed4b514afd7d6", "schueler39": "1a2b33afbe16eb29aa8798a9e8800e968d40285ed887fe9bdb23ab51804c6647", "schueler40": "4a56ad9475cdade90196d7501c8eda7c26b98d357990e1ee69684b5ae089af56", "schueler41": "1172051eeb36a7f553b5ede9d4704b81b69c193579b8d0423115e6c9ef98ea10", "schueler42": "145263ca1f0fd369264e5e0e48b43afa5d015dc0a164dbeea1a7b904c6ad1a28", "schueler43": "96aa37603010bb40cf0f43d724f0a95c42c53e0472d1cfec56e90d6717fb7ada", "schueler44": "933b06c2f737b2e1ca5d1182c305ad6541527ddaed865de191898aef6fe7b0c5", "schueler45": "c0224ccec2e1e09eba0e905588b06fb1d7ce6c0513577aa7b35eaebfd96d926c", "schueler46": "0eebaf2fc8e115377ebd819ebcb4a64f77b370096a44a34357adc925d5f70259", "schueler47": "63d2c5bd2667038e369bc10d0f27dd84186db23f19d3a8d70c7372cc14e3a42c", "schueler48": "aefc1762cf8a9246eec6c76724735206d3ae72c52448b4c74afef9187b06f6c7", "schueler49": "50ba64595abf4217541c57b536c97b20e9a4ada95c5dc92a171c3d6ffdfac821", "schueler50": "8cf4a77882d7cf2e8fe97d99b9514c9faf93303f296524ba27f369103c901dd4", "schueler51": "ddfae4c62d234e33783c6e5130db4487ca5fad85cbe316e8aafd932dd477d82a", "schueler52": "2e54f2bf90bd6b1cacaef6e090262b478ce763590b8216d7f3e16f116e5ea264", "schueler53": "127c92e46583074985cbb6ec573ae464e1b249789ad328b7a6349959a72e6eea", "schueler54": "77f4ee1a57dbefd38e808a3f5beb9120f15911422a620614866a5ec5c93db790", "schueler55": "d312dbfa5162d930612009cef59bc8cac6c9e8639264c69e9789ab19f4b29783", "schueler56": "0b43f5d55d515f689b604854cee92a8aa400ea6fe1eb005ba1371cdfd23c74c6", "schueler57": "ff9a32460dd1c88b81a81b8eea1b5d8fa0c800ba90d435aeb3a9a73dfb5934bf", "schueler58": "e09f66f02e14b4bff67e0bd4b43953c3ffcb2786992eac76962863e5bc4d953a", "schueler59": "101183f804906f7f079815ee2c0166ce6652e7fb4861353884107a4f0549670e", "schueler60": "6e143fcb73c761586ebe01ce6e15ff9722b99478e7d6dc473771d3cc870bbe23", "schueler61": "741cdb58aca9f3343dd6fd42e0d678414088b39fea340a0e7e65b63c10165969", "schueler62": "5b5125b21db14ae43be9657e4a3f4e935ca6b20b59b0f04b83fdc10f06b5457f", "schueler63": "15c8103e15a476cfb0891e3d3e95f11a8c8f383fa1f8e951127cd4117a5e1375", "schueler64": "36e704cb157f24df159e00f2ccc5843df38fdf06108fe07896fd443f63ba29e7", "schueler65": "36b66d53824eb5597a7ed1e9745e841e3c3372f07c3118e55a1478c2584ed888"}, "gesperrt": []};
+const K=[1116352408, 1899447441, -1245643825, -373957723, 961987163, 1508970993, -1841331548, -1424204075, -670586216, 310598401, 607225278, 1426881987, 1925078388, -2132889090, -1680079193, -1046744716, -459576895, -272742522, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, -1740746414, -1473132947, -1341970488, -1084653625, -958395405, -710438585, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, -2117940946, -1838011259, -1564481375, -1474664885, -1035236496, -949202525, -778901479, -694614492, -200395387, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, -2067236844, -1933114872, -1866530822, -1538233109, -1090935817, -965641998];
+const r=(x,n)=>(x>>>n)|(x<<(32-n));
+function sha256(str){const b=new TextEncoder().encode(str),l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=128;const dv=new DataView(m.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l*8/4294967296));let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Int32Array(64);for(let i=0;i<n;i+=64){for(let t=0;t<16;t++)w[t]=dv.getInt32(i+t*4);for(let t=16;t<64;t++){const x=w[t-15],y=w[t-2];w[t]=(w[t-16]+(r(x,7)^r(x,18)^(x>>>3))+w[t-7]+(r(y,17)^r(y,19)^(y>>>10)))|0}let[a,b2,c,d,e,f,g,h]=H;for(let t=0;t<64;t++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[t]+w[t])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0}H=[a,b2,c,d,e,f,g,h].map((v,k)=>(H[k]+v)|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("")}
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const T=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const now=()=>Math.floor(Date.now()/1000);
+const starsFor=s=>s>=6?3:s===5?2:s===4?1:0;
+const starHtml=n=>`<span class="stars" aria-label="${n} von 3 Sternen">${"★".repeat(n)}<span class="off">${"★".repeat(3-n)}</span></span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S=null,mem={};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return mem[k]??null;mem[k]=v}}
+function del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}
+function save(){if(S)store("pd26:"+S.u,JSON.stringify(S))}
+function load(u){let d=null;try{d=JSON.parse(store("pd26:"+u)||"null")}catch(e){}return d&&d.u===u?d:{u,l:[],q:{}}}
+function b64u(s){let bin="";for(const x of new TextEncoder().encode(s))bin+=String.fromCharCode(x);return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function makeCode(){const p=b64u(JSON.stringify({v:1,u:S.u,t:now(),l:S.l,q:S.q}));return "PD26."+p+"."+sha256("pd26-check|"+p).slice(0,8)}
+function readCode(c){const m=/^PD26\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})$/.exec(c.trim().replace(/\s+/g,""));if(!m)throw"Das sieht nicht wie ein Ergebnis-Code aus.";if(sha256("pd26-check|"+m[1]).slice(0,8)!==m[2])throw"Der Code ist unvollständig oder verändert.";const d=JSON.parse(unb64u(m[1]));if(d.v!==1||!d.u)throw"Unbekanntes Code-Format.";return d}
+function setWho(){$("#who").innerHTML=S?`<button id="home">Übersicht</button> <button id="out">Abmelden</button>`:"";if(S){$("#home").onclick=()=>go("home");$("#out").onclick=logout}}
+function logout(){del("pd26:session");S=null;setWho();login("")}
+function go(v,...a){hideFb();window.scrollTo(0,0);({home,topic,quiz,codeView}[v])(...a)}
+
+function login(pre){
+  app.innerHTML=`<div class="card"><h1>Willkommen!</h1><p>Melde dich mit deinem Zugang von der QR-Karte an.</p><form id="f"><label for="u">Benutzername</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="z. B. schueler07"><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="z. B. abcd-1234"><div class="err" id="e"></div><button class="btn wide">Anmelden</button></form></div><p class="small" style="margin-top:16px">Dein Lernstand wird nur auf diesem Gerät gespeichert. Mit deinem Ergebnis-Code kannst du ihn auf ein anderes Gerät mitnehmen.</p>`;
+  $("#u").value=pre||"";(pre?$("#p"):$("#u")).focus();
+  $("#f").onsubmit=e=>{e.preventDefault();const u=$("#u").value.trim().toLowerCase(),p=$("#p").value.trim();
+    if(ACC.gesperrt.includes(u)){$("#e").textContent="Dieser Zugang ist gesperrt. Frag deine Lehrkraft.";return}
+    if(!ACC.h[u]||ACC.h[u]!==sha256("pd26|"+u+"|"+p)){$("#e").textContent="Benutzername oder Passwort stimmt nicht.";return}
+    S=load(u);store("pd26:session",u);save();setWho();go("home")};
+}
+
+function hemi(){
+  const P=[["Die Linke",64,"#be3075"],["Grüne",85,"#3f9c35"],["SSW",1,"#7a8fb8"],["SPD",120,"#e3000f"],["CDU/CSU",208,"#2a2a2a"],["AfD",152,"#009ee0"]];
+  const R=13,seats=[];let tot=0;const rad=[];for(let i=0;i<R;i++){rad.push(.42+.58*i/(R-1));tot+=rad[i]}
+  let left=630;for(let i=0;i<R;i++){const n=i===R-1?left:Math.round(630*rad[i]/tot);left-=n;for(let k=0;k<n;k++){const a=Math.PI*(n===1?.5:k/(n-1));seats.push({a,x:200-190*rad[i]*Math.cos(a),y:200-190*rad[i]*Math.sin(a)})}}
+  seats.sort((p,q)=>p.a-q.a);let idx=0,dots="";for(const[,n,c]of P)for(let k=0;k<n;k++){const s=seats[idx++];dots+=`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4.6" fill="${c}"/>`}
+  return `<figure class="hemi" style="margin:0"><svg viewBox="0 0 400 208" role="img" aria-label="Sitzverteilung im Bundestag 2025, 630 Sitze">${dots}<text x="200" y="196" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">630</text></svg><figcaption class="legend">${P.map(([n,s,c])=>`<span><i style="background:${c}${c==="#2a2a2a"?";outline:1.5px solid #fff":""}"></i>${n} ${s}</span>`).join("")}</figcaption></figure>`;
+}
+
+function tile(t){const q=S.q[t.id],read=S.l.includes(t.id);const st=q?starHtml(q.st):`<span class="small">${read?"Gelesen, Quiz offen":"Neu"}</span>`;
+  return `<button class="tile" data-t="${t.id}"><div class="k">${t.type==="szenario"?"Szenario":"Lernthema"}</div><div class="t">${t.title.replace(/^Szenario \d: /,"")}</div><div class="s">${t.short}</div><div style="margin-top:8px">${st}</div></button>`}
+function home(){
+  const done=TOPICS.filter(t=>S.q[t.id]).length,stars=TOPICS.reduce((s,t)=>s+(S.q[t.id]?.st||0),0);
+  app.innerHTML=`<section class="hero"><h1>Hallo ${esc(S.u)}!</h1><p>So sitzt der Bundestag seit der Wahl 2025. Hier lernst du, wie unsere Demokratie aufgebaut ist, was die Parteien wollen und wie Mehrheiten für Gesetze entstehen.</p>${hemi()}</section>
+  <div class="card" style="margin-bottom:18px"><div class="row" style="justify-content:space-between"><div><b>${done} von ${TOPICS.length} Quizzen geschafft</b> · ${stars} von ${TOPICS.length*3} Sternen</div><button class="btn ghost" id="cv">Mein Ergebnis-Code</button></div><div class="bar"><i style="width:${done/TOPICS.length*100}%"></i></div></div>
+  <h3>Lernthemen</h3><div class="grid">${TOPICS.filter(t=>t.type==="lernthema").map(tile).join("")}</div>
+  <h3>Szenarien: Was passiert, wenn die AfD mehr Macht bekommt?</h3><p class="small">Am besten erst die vier Lernthemen bearbeiten.</p><div class="grid">${TOPICS.filter(t=>t.type==="szenario").map(tile).join("")}</div>`;
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go("topic",b.dataset.t,0));$("#cv").onclick=()=>go("codeView");
+}
+
+function topic(id,i){
+  const t=T[id],n=t.cards.length,c=t.cards[i],last=i===n-1;
+  app.innerHTML=`<div class="small"><b>${t.title}</b> · Karte ${i+1} von ${n}</div><div class="bar"><i style="width:${(i+1)/(n+1)*100}%"></i></div>
+  <article class="card lesson">${i===0&&t.goal?`<div class="goal">Dein Ziel: ${t.goal}</div>`:""}<h2>${c.h}</h2>${c.b}${c.w?`<div class="words"><div class="small"><b>Wörter-Hilfe</b></div>${c.w.map(([a,b])=>`<p><b>${a}</b>: ${b}</p>`).join("")}</div>`:""}${last?`<div class="src small"><b>Quellen:</b> ${t.src.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join(" · ")}</div>`:""}</article>
+  <div class="nav"><button class="btn ghost" id="pv">${i?"Zurück":"Übersicht"}</button><button class="btn" id="nx">${last?"Zum Quiz":"Weiter"}</button></div>`;
+  $("#pv").onclick=()=>i?go("topic",id,i-1):go("home");
+  $("#nx").onclick=()=>{if(last){if(!S.l.includes(id)){S.l.push(id);save()}go("quiz",id)}else go("topic",id,i+1)};
+}
+
+let Q=null;
+function quiz(id){Q={id,i:0,score:0,wrong:[]};task()}
+function task(){hideFb();window.scrollTo(0,0);
+  const t=T[Q.id],x=t.quiz[Q.i],n=t.quiz.length;let ans=null,ready=()=>ans!==null;
+  let body="";
+  if(x.t==="mc"||x.t==="gap"){const ord=shuffle(x.o.map((o,k)=>k));body=(x.t==="gap"?`<p class="q">${x.q.replace("___",'<span class="blank" id="bl">?</span>')}</p>`:`<p class="q">${x.q}</p>`)+`<div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${x.o[k]}</button>`).join("")}</div>`}
+  else if(x.t==="tf"){body=`<p class="small"><b>Richtig oder falsch?</b></p><p class="q">${x.q}</p><div class="opts tf"><button class="opt" data-k="1">Richtig</button><button class="opt" data-k="0">Falsch</button></div>`}
+  else if(x.t==="match"){body=`<p class="q">${x.q}</p><p class="small">Tippe links ein Feld an und dann rechts das passende.</p><div class="match"><div class="col">${x.p.map((p,k)=>`<button class="opt" data-l="${k}">${p[0]}</button>`).join("")}</div><div class="col">${shuffle(x.p.map((p,k)=>k)).map(k=>`<button class="opt" data-r="${k}">${x.p[k][1]}</button>`).join("")}</div></div>`}
+  else if(x.t==="order"){body=`<p class="q">${x.q}</p><p class="small">Tippe die Kärtchen in der richtigen Reihenfolge an. Tippe ein gesetztes Kärtchen, um es zurückzulegen.</p><div class="slots" id="sl"></div><div class="opts" id="pool"></div>`}
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><span class="small"><b>Quiz: ${t.title}</b></span><button class="btn ghost" id="ab" style="min-height:44px;padding:6px 14px;font-size:15px">Abbrechen</button></div><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><div class="card pop">${body}</div><div class="nav"><span class="small">Aufgabe ${Q.i+1} von ${n}</span><button class="btn" id="ck" disabled>Prüfen</button></div>`;
+  $("#ab").onclick=()=>go("home");
+  const ck=$("#ck"),upd=()=>ck.disabled=!ready();
+  if(x.t==="mc"||x.t==="gap"||x.t==="tf"){app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(ck.dataset.done)return;app.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));b.classList.add("sel");ans=+b.dataset.k;if($("#bl"))$("#bl").textContent=x.o[ans];upd()})}
+  if(x.t==="match"){const pair={},cls={};let selL=null;ans=null;ready=()=>Object.keys(pair).length===x.p.length;
+    const paint=()=>{app.querySelectorAll("[data-l],[data-r]").forEach(b=>{b.className="opt";const l=b.dataset.l,rr=b.dataset.r;if(l!==undefined&&pair[l]!==undefined)b.classList.add("p"+cls[l],"sel");if(rr!==undefined){const L=Object.keys(pair).find(k=>pair[k]==rr);if(L!==undefined)b.classList.add("p"+cls[L],"sel")}if(l!==undefined&&+l===selL)b.classList.add("sel")});upd()};
+    app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(ck.dataset.done)return;const l=+b.dataset.l;delete pair[l];selL=l;paint()});
+    app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(ck.dataset.done||selL===null)return;const rr=+b.dataset.r;for(const k in pair)if(pair[k]===rr)delete pair[k];pair[selL]=rr;cls[selL]=selL%4;selL=null;paint()});
+    x._check=()=>{let ok=true;app.querySelectorAll("[data-l]").forEach(b=>{const l=+b.dataset.l,good=x.p[pair[l]][1]===x.p[l][1];b.classList.add(good?"good":"bad");if(!good)ok=false});return ok}}
+  if(x.t==="order"){const seq=[],pool=shuffle(x.o.map((o,k)=>k));ready=()=>seq.length===x.o.length;
+    const draw=()=>{$("#sl").innerHTML=x.o.map((o,k)=>seq[k]!==undefined?`<button class="slot f" data-s="${k}">${k+1}. ${x.o[seq[k]]}</button>`:`<div class="slot small">${k+1}.</div>`).join("");$("#pool").innerHTML=pool.filter(k=>!seq.includes(k)).map(k=>`<button class="opt" data-k="${k}">${x.o[k]}</button>`).join("");
+      app.querySelectorAll("#pool .opt").forEach(b=>b.onclick=()=>{if(ck.dataset.done)return;seq.push(+b.dataset.k);draw()});app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(ck.dataset.done)return;seq.splice(+b.dataset.s,1);draw()});upd()};draw();
+    x._check=()=>{let ok=true;app.querySelectorAll("[data-s]").forEach(b=>{const k=+b.dataset.s,good=seq[k]===k;b.classList.add(good?"good":"bad");b.classList.remove("f");if(!good)ok=false});return ok}}
+  ck.onclick=()=>{if(ck.disabled||ck.dataset.done)return;ck.dataset.done=1;let ok;
+    if(x.t==="mc"||x.t==="gap"){ok=ans===x.a;app.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.k===x.a)b.classList.add("good");else if(b.classList.contains("sel"))b.classList.add("bad")})}
+    else if(x.t==="tf"){ok=(ans===1)===x.a;app.querySelectorAll(".opt").forEach(b=>{if((+b.dataset.k===1)===x.a)b.classList.add("good");else if(b.classList.contains("sel"))b.classList.add("bad")})}
+    else ok=x._check();
+    if(ok)Q.score++;else Q.wrong.push(Q.id+"-q"+(Q.i+1));
+    showFb(ok,x.e,()=>{Q.i++;Q.i<n?task():(t.think?think():finish())})};
+}
+function think(){hideFb();window.scrollTo(0,0);const x=T[Q.id].think;
+  app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card pop"><p class="small"><b>Deine Meinung</b></p><p class="q">${x.q}</p><p class="small">Hier gibt es kein Richtig oder Falsch. Deine Antwort wird nicht gespeichert und nicht an die Lehrkraft geschickt. Du kannst sie im Unterricht erklären, wenn du möchtest.</p><div class="opts">${x.o.map(o=>`<button class="opt">${o}</button>`).join("")}</div><p id="th" class="tip" style="margin-top:14px;display:none">Danke! Überlege: Welche Gründe hast du für deine Meinung?</p></div><div class="nav"><button class="btn ghost" id="sk">Überspringen</button><button class="btn" id="go">Zum Ergebnis</button></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{app.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));b.classList.add("sel");$("#th").style.display="block"});
+  $("#go").onclick=finish;$("#sk").onclick=finish}
+function showFb(ok,e,next){const f=$("#fb");f.className="fb show "+(ok?"ok":"no");$("#fbT").textContent=ok?["Super!","Richtig!","Klasse!","Genau!"][Math.floor(Math.random()*4)]:"Nicht ganz.";$("#fbE").textContent=e;const b=$("#fbB");b.onclick=next;setTimeout(()=>b.focus(),50)}
+function hideFb(){$("#fb").className="fb"}
+function finish(){hideFb();const t=T[Q.id],m=t.quiz.length,st=starsFor(Q.score),old=S.q[Q.id],a=(old?.a||0)+1;
+  const better=!old||Q.score>=old.s;S.q[Q.id]=better?{s:Q.score,m,st,a,d:now(),w:Q.wrong}:{...old,a};save();
+  const nextT=TOPICS[TOPICS.indexOf(t)+1];
+  app.innerHTML=`<div class="card big pop"><h1>${st===3?"Perfekt!":st?"Gut gemacht!":"Weiter üben!"}</h1>${starHtml(st)}<p style="font-size:20px;margin-top:10px"><b>${Q.score} von ${m}</b> richtig</p>${!better?`<p class="small">Dein bestes Ergebnis bleibt gespeichert: ${old.s} von ${m}.</p>`:""}<p class="small">3 Sterne bei 6 richtigen, 2 bei 5, 1 bei 4.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="again">Nochmal</button>${nextT?`<button class="btn" id="nx">Weiter: ${nextT.title.replace(/^Szenario \d: /,"")}</button>`:""}<button class="btn ghost" id="cv">Ergebnis-Code</button></div></div>`;
+  $("#again").onclick=()=>go("quiz",t.id);$("#cv").onclick=()=>go("codeView");if(nextT)$("#nx").onclick=()=>go("topic",nextT.id,0);
+}
+
+function codeView(){
+  const code=makeCode();
+  app.innerHTML=`<div class="card"><h2>Mein Ergebnis-Code</h2><p>Kopiere diesen Code und schicke ihn deiner Lehrkraft, so wie sie es mit euch vereinbart hat. Er enthält nur deinen Benutzernamen und deine Quiz-Ergebnisse.</p><div class="codebox" id="code"></div><div class="row" style="margin-top:12px"><button class="btn" id="cp">Code kopieren</button><span id="cpm" class="small" role="status"></span></div>
+  <h3>Lernstand auf ein anderes Gerät holen</h3><p class="small">Füge hier einen früheren Ergebnis-Code von dir ein. Bessere Ergebnisse werden übernommen, nichts geht verloren.</p><textarea id="in" aria-label="Ergebnis-Code einfügen"></textarea><div class="err" id="e"></div><button class="btn ghost" id="rs">Übernehmen</button></div>`;
+  $("#code").textContent=code;
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);$("#cpm").textContent="Kopiert."}catch(e){$("#cpm").textContent="Kopieren ging nicht. Markiere den Code und kopiere ihn von Hand."}};
+  $("#rs").onclick=()=>{try{const d=readCode($("#in").value);if(d.u!==S.u)throw"Dieser Code gehört zu einem anderen Zugang.";for(const id of d.l||[])if(T[id]&&!S.l.includes(id))S.l.push(id);for(const[id,q]of Object.entries(d.q||{})){if(!T[id])continue;const o=S.q[id];if(!o||q.s>o.s||(q.s===o.s&&q.d>o.d))S.q[id]=q}save();go("home")}catch(err){$("#e").textContent=typeof err==="string"?err:"Der Code konnte nicht gelesen werden."}};
+}
+
+const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+const sess=store("pd26:session");
+if(/^schueler\d{2}$/.test(h)&&h!==sess)login(h);
+else if(sess&&ACC.h[sess]&&!ACC.gesperrt.includes(sess)){S=load(sess);setWho();home()}
+else login(/^schueler\d{2}$/.test(h)?h:"");
+}
+</script>
+</body>
+</html>
